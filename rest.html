@@ -1,0 +1,599 @@
+<!--
+Project: Taste of India - Full Multi-page Website
+Files included in this single document (copy each into separate files):
+  1) index.html
+  2) menu.html
+  3) reviews.html
+  4) contact.html
+  5) style.css
+  6) script.js
+
+Instructions: Create a folder, put these files inside, and open index.html in a browser.
+-->
+
+<!-- ===================== index.html ===================== -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taste of India — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="brand">Taste of India</div>
+    <nav class="nav" id="mainNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <a href="reviews.html" class="nav-link">Reviews</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <button id="darkToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+      <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1 class="hero-title">Taste of India</h1>
+        <p class="hero-sub">Authentic Indian flavours. Warm hospitality.</p>
+        <div class="cta">
+          <a href="menu.html" class="btn">See Menu</a>
+          <button class="btn outline" id="openBooking">Book a Table</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-highlights container">
+      <h2 class="section-title">Menu Highlights</h2>
+      <div class="cards">
+        <article class="card animated">
+          <img src="https://i.imgur.com/6lA0JxA.jpg" alt="Biryani">
+          <h3>Hyderabadi Biryani</h3>
+          <p>Fragrant rice layered with spiced meat and saffron. A classic.</p>
+        </article>
+
+        <article class="card animated">
+          <img src="https://i.imgur.com/yw83Z5R.jpg" alt="Paneer Tikka">
+          <h3>Paneer Tikka</h3>
+          <p>Smoky, charred cottage cheese marinated with Indian spices.</p>
+        </article>
+
+        <article class="card animated">
+          <img src="https://i.imgur.com/H2uZW9w.jpg" alt="Butter Chicken">
+          <h3>Butter Chicken</h3>
+          <p>Rich tomato-gravy curry with tender chicken, finished with butter.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="testimonials container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="reviews">
+        <blockquote class="review animated">
+          <p>"The biryani transported me back home — perfect balance of spices."</p>
+          <cite>— Priya R</cite>
+        </blockquote>
+
+        <blockquote class="review animated">
+          <p>"Amazing ambience and warm service. Paneer tikka is a must-try."</p>
+          <cite>— Rahul K</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="offers container animated">
+      <h2 class="section-title">Special Offers</h2>
+      <div class="offer-grid">
+        <div class="offer">Lunch Thali — ₹199 (Mon–Fri)</div>
+        <div class="offer">Buy 1 Get 1 on select kebabs (Wed)</div>
+        <div class="offer">10% off for student ID</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Taste of India</h4>
+        <p>123 Spice Lane, Hyderabad, Telangana</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Mon–Sun: 11:00 AM — 11:00 PM</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="X">⚡</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2025 Taste of India</div>
+  </footer>
+
+  <!-- Booking Modal (common file script will open/close) -->
+  <div id="bookingModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeBooking">✕</button>
+      <h3>Book a Table</h3>
+      <form id="bookingForm">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required>
+        </div>
+        <div class="form-row">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" required placeholder="10-digit number">
+        </div>
+        <div class="form-row">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div class="form-row">
+          <label for="time">Time</label>
+          <input id="time" name="time" type="time" required>
+        </div>
+        <div class="form-row">
+          <label for="people">People</label>
+          <input id="people" name="people" type="number" min="1" max="20" value="2" required>
+        </div>
+        <div class="form-row">
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" name="notes" rows="2"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Confirm Booking</button>
+          <button type="button" class="btn outline" id="cancelBooking">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation popup -->
+  <div id="confirmToast" class="toast" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- ===================== menu.html ===================== -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taste of India — Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="brand">Taste of India</div>
+    <nav class="nav" id="mainNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link active">Menu</a>
+      <a href="reviews.html" class="nav-link">Reviews</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <button id="darkToggle2" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+      <button id="mobileMenuBtn2" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Our Menu</h1>
+    <p class="lead">Explore our curated selection — from street-food favourites to rich regional curries.</p>
+
+    <div class="menu-list">
+      <div class="menu-row animated">
+        <img src="https://i.imgur.com/6lA0JxA.jpg" alt="Biryani">
+        <div>
+          <h3>Hyderabadi Biryani</h3>
+          <p>₹320 — Dum-cooked with saffron and ghee.</p>
+        </div>
+      </div>
+
+      <div class="menu-row animated">
+        <img src="https://i.imgur.com/H2uZW9w.jpg" alt="Butter Chicken">
+        <div>
+          <h3>Butter Chicken</h3>
+          <p>₹280 — Creamy tomato-based curry served with naan.</p>
+        </div>
+      </div>
+
+      <div class="menu-row animated">
+        <img src="https://i.imgur.com/yw83Z5R.jpg" alt="Paneer Tikka">
+        <div>
+          <h3>Paneer Tikka</h3>
+          <p>₹220 — Charred tandoori cottage cheese with mint chutney.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Taste of India</h4>
+      </div>
+      <div class="copyright">© 2025 Taste of India</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- ===================== reviews.html ===================== -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taste of India — Reviews</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="brand">Taste of India</div>
+    <nav class="nav" id="mainNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <a href="reviews.html" class="nav-link active">Reviews</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <button id="darkToggle3" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+      <button id="mobileMenuBtn3" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Customer Reviews</h1>
+
+    <div class="reviews-list">
+      <article class="review-card animated">
+        <h3>Delicious & Authentic</h3>
+        <p>“Everything tasted fresh and flavorful. Great service.”</p>
+        <small>— Ananya</small>
+      </article>
+
+      <article class="review-card animated">
+        <h3>Cozy Atmosphere</h3>
+        <p>“Perfect place for family dinners. Kids loved the desserts.”</p>
+        <small>— Manoj</small>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Taste of India</h4>
+      </div>
+      <div class="copyright">© 2025 Taste of India</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- ===================== contact.html ===================== -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taste of India — Contact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="brand">Taste of India</div>
+    <nav class="nav" id="mainNav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <a href="reviews.html" class="nav-link">Reviews</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <button id="darkToggle4" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+      <button id="mobileMenuBtn4" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Contact & Location</h1>
+
+    <div class="contact-grid animated">
+      <div>
+        <h3>Visit Us</h3>
+        <p>123 Spice Lane, Hyderabad, Telangana</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Email: hello@tasteofindia.example</p>
+      </div>
+
+      <div class="map">
+        <!-- Example Google Maps iframe (replace the src with your place's embed link) -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.1234567890123!2d78.4867!3d17.3850!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb973d8a123456%3A0x123456789abcdef!2sHyderabad!5e0!3m2!1sen!2sin!4v1610000000000"
+          width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <h2 class="section-title">Send us a message</h2>
+    <form id="contactForm" class="contact-form animated">
+      <div class="form-row">
+        <label for="cname">Name</label>
+        <input id="cname" type="text" required>
+      </div>
+      <div class="form-row">
+        <label for="cemail">Email</label>
+        <input id="cemail" type="email" required>
+      </div>
+      <div class="form-row">
+        <label for="cmessage">Message</label>
+        <textarea id="cmessage" rows="4" required></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Send Message</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Taste of India</h4>
+      </div>
+      <div class="copyright">© 2025 Taste of India</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- ===================== style.css ===================== -->
+/* Paste into style.css */
+:root{
+  --bg: #fff8e6;
+  --card: #fff;
+  --accent: #d32f2f; /* maroon */
+  --accent-2: #ff9933; /* saffron */
+  --muted: #6b6b6b;
+  --green: #228B22;
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Dark theme variables (will be toggled by JS) */
+body.dark{
+  --bg: #0f1720;
+  --card: #0b1220;
+  --accent: #ffb86b;
+  --accent-2: #ff7a45;
+  --muted: #a6a6a6;
+  --green: #20a86a;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, system-ui, -apple-system, 'Poppins', Arial;background:var(--bg);color:var(--muted);-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:0 auto;padding:28px}
+
+/* Header / Nav */
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;position:sticky;top:0;z-index:80;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+.brand{font-weight:800;font-size:20px}
+.nav{display:flex;gap:16px}
+.nav-link{color:white;text-decoration:none;padding:8px 12px;border-radius:8px;transition:transform .2s,background .2s}
+.nav-link:hover{transform:translateY(-3px);background:rgba(255,255,255,0.06)}
+.nav-link.active{background:rgba(0,0,0,0.12)}
+.controls{display:flex;gap:8px;align-items:center}
+.icon-btn{background:transparent;border:0;color:white;font-size:18px;padding:6px 8px;cursor:pointer}
+.mobile-only{display:none}
+
+/* Hero */
+.hero{background-image:url('https://i.imgur.com/MU3gKMe.jpg');background-size:cover;background-position:center;padding:60px 0;color:white}
+.hero-inner{text-align:center;text-shadow:0 6px 20px rgba(0,0,0,0.5)}
+.hero-title{font-size:46px;margin:0}
+.hero-sub{font-size:18px;margin:8px 0 18px}
+.btn{background:var(--green);color:white;padding:12px 18px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+.btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.9)}
+.cta{display:flex;gap:12px;justify-content:center}
+
+/* Cards */
+.menu-highlights .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(16,24,40,0.08);color:#222}
+.card img{width:100%;height:160px;object-fit:cover}
+.card h3{margin:12px;padding:0 12px}
+.card p{padding:0 12px 16px;margin:0;color:var(--muted)}
+
+/* Testimonials and offers */
+.testimonials{padding:12px 0}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.review{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.review cite{display:block;margin-top:10px;color:var(--muted)}
+.offer-grid{display:flex;gap:12px;flex-wrap:wrap}
+.offer{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;padding:14px;border-radius:10px;min-width:160px;text-align:center}
+
+/* Footer */
+footer{background:var(--card);padding:20px 0;margin-top:28px;color:var(--muted)}
+.footer-grid{display:flex;justify-content:space-between;align-items:center}
+.socials a{margin-right:10px;text-decoration:none}
+
+/* Modal (booking) */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);z-index:200}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{width:100%;max-width:520px;background:var(--card);padding:20px;border-radius:12px;position:relative}
+.modal-close{position:absolute;right:10px;top:10px;border:0;background:transparent;font-size:18px}
+.form-row{margin-bottom:12px}
+.form-row label{display:block;margin-bottom:6px;color:var(--muted);font-weight:600}
+.form-row input,.form-row textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+
+/* Toast */
+.toast{position:fixed;right:20px;bottom:24px;background:var(--green);color:white;padding:12px 16px;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.2);display:none;z-index:250}
+.toast.show{display:block}
+
+/* Contact & map */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.contact-form{max-width:640px}
+
+/* Animations */
+.animated{opacity:0;transform:translateY(16px);transition:transform .6s ease,opacity .6s ease}
+.animated.in-view{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:880px){
+  .nav{display:none}
+  .mobile-only{display:inline-block}
+  .footer-grid{flex-direction:column;gap:12px}
+  .contact-grid{grid-template-columns:1fr}
+}
+
+/* small screens */
+@media (max-width:520px){
+  .hero-title{font-size:32px}
+}
+
+
+/* simple focus styles */
+a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(255,149,0,0.18);outline-offset:2px}
+
+
+/* End of style.css */
+
+
+<!-- ===================== script.js ===================== -->
+// Paste into script.js
+
+// Mobile menu
+const mobileMenuButtons = document.querySelectorAll('[id^="mobileMenuBtn"]');
+const navs = document.querySelectorAll('.nav');
+mobileMenuButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navs.forEach(n => {
+      n.style.display = (n.style.display === 'flex') ? 'none' : 'flex';
+      n.style.flexDirection = 'column';
+      n.style.background = 'linear-gradient(90deg,var(--accent-2),var(--accent))';
+      n.style.padding = '12px';
+      n.style.position = 'absolute';
+      n.style.right = '16px';
+      n.style.top = '64px';
+      n.style.borderRadius = '8px';
+    });
+  });
+});
+
+// Dark mode toggle (applies to <body>)
+function setupDarkToggles(){
+  const toggles = document.querySelectorAll('[id^="darkToggle"]');
+  toggles.forEach(t => {
+    t.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      // save preference
+      localStorage.setItem('taste-dark', document.body.classList.contains('dark'));
+    });
+  });
+  // restore
+  if(localStorage.getItem('taste-dark') === 'true') document.body.classList.add('dark');
+}
+
+// Booking modal logic & validation
+function setupBooking(){
+  const openBtn = document.getElementById('openBooking');
+  const modal = document.getElementById('bookingModal');
+  const closeBtn = document.getElementById('closeBooking');
+  const cancelBtn = document.getElementById('cancelBooking');
+  const form = document.getElementById('bookingForm');
+  const toast = document.getElementById('confirmToast');
+
+  if(openBtn) openBtn.addEventListener('click', ()=>{ modal.setAttribute('aria-hidden','false'); });
+  if(closeBtn) closeBtn.addEventListener('click', ()=>{ modal.setAttribute('aria-hidden','true'); });
+  if(cancelBtn) cancelBtn.addEventListener('click', ()=>{ modal.setAttribute('aria-hidden','true'); });
+
+  // simple validation and confirmation (no server)
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const date = form.date.value;
+    const time = form.time.value;
+    const people = form.people.value;
+
+    // basic checks
+    if(!name || !phone || phone.length !== 10 || !date || !time){
+      showToast('Please fill all required fields correctly');
+      return;
+    }
+
+    // show confirmation toast
+    modal.setAttribute('aria-hidden','true');
+    showToast(`Thanks ${name.split(' ')[0]} — your table for ${people} on ${date} at ${time} is noted!`);
+    form.reset();
+
+    // store booking locally (for demo)
+    const bookings = JSON.parse(localStorage.getItem('taste-bookings') || '[]');
+    bookings.push({name,phone,date,time,people,notes:form.notes.value});
+    localStorage.setItem('taste-bookings', JSON.stringify(bookings));
+  });
+}
+
+function showToast(msg, timeout=4500){
+  const t = document.getElementById('confirmToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  t.setAttribute('aria-hidden','false');
+  clearTimeout(t._h);
+  t._h = setTimeout(()=>{ t.classList.remove('show'); t.setAttribute('aria-hidden','true'); }, timeout);
+}
+
+// Contact form simple handler
+function setupContactForm(){
+  const form = document.getElementById('contactForm');
+  if(!form) return;
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    showToast('Thanks — we received your message!');
+    form.reset();
+  });
+}
+
+// Intersection observer to reveal animated elements
+function revealOnScroll(){
+  const items = document.querySelectorAll('.animated');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        en.target.classList.add('in-view');
+      }
+    });
+  },{threshold:0.12});
+  items.forEach(i=>obs.observe(i));
+}
+
+// Initialize everything on DOM ready
+document.addEventListener('DOMContentLoaded', ()=>{
+  setupDarkToggles();
+  setupBooking();
+  setupContactForm();
+  revealOnScroll();
+});
+
+// End of script.js

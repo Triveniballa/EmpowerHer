@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Styled Webpage</title>
+
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Arial, sans-serif;
+            background-color: #f2f9ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            border: 3px solid black;
+            padding: 5px;
+            text-align: center;
+        }
+
+        img {
+            width: 400px;
+            border-radius: 50%;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            display: block;
+            margin: 20px auto;
+        }
+
+        table {
+            width: 50%;
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+
+        table, td, th {
+            border: 2px solid black;
+            text-align: center;
+            padding: 8px;
+        }
+
+        
+        tr:nth-of-type(1) {
+            background-color: #ffffff;
+        }
+
+        tr:nth-of-type(2) {
+            background-color: #f9f9f9;
+        }
+
+        tr:nth-of-type(3) {
+            background-color: #ffffff;
+        }
+
+        button {
+            background-color: #008080;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            display: block;
+            margin: 20px auto;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #005757;
+        }
+
+        p {
+            text-align: justify;
+            color: darkgrey;
+            border: 2px solid black;
+            width: 70%;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        form {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        footer {
+            background-color: rgb(65, 21, 21);
+            color: rgb(105, 15, 15);
+            font-size: 14px;
+            text-align: center;
+            padding: 10px;
+            margin-top: 30px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <header>
+        <h1 style="background-color: lightgrey; color: darkblue; font-size: 40px;">My First Styled Webpage</h1>
+        <h2 style="color: green; font-weight: bold; font-size: 28px;">Learning Inline and Internal CSS</h2>
+        <a href="#">Home</a> | 
+        <a href="#">About</a> | 
+        <a href="#">Contact</a>
+    </header>
+
+
+    <section>
+        <img src="https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_1280.jpg" alt="Sample Image">
+    </section>
+
+    <section>
+        <table>
+            <tr>
+                <th>Service</th>
+                <th>Price</th>
+            </tr>
+            <tr style="background-color: #f9f9f9;">
+                <td style="border-color: blue;">Web Design</td>
+                <td style="border-color: green;">10000</td>
+            </tr>
+            <tr style="background-color: #ffffff;">
+                <td style="border-color: blue;">Web Development</td>
+                <td style="border-color: green;">15000</td>
+            </tr>
+            <tr style="background-color: #f9f9f9;">
+                <td style="border-color: blue;">Maintenance</td>
+                <td style="border-color: green;">9000</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <button>Learn More</button>
+        <p>
+            Our company provides top-notch web design and development services with a focus on quality, creativity, and user experience. We ensure each project is visually appealing and functionally robust.
+        </p>
+    </section>
+
+    <section>
+        <form>
+            <label for="name"><b>Name:</b></label>
+            <input type="text" id="name" name="name" placeholder="Enter your name">
+            <br><br>
+            <label for="email"><b>Email:</b></label>
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+            <br><br>
+            <input type="submit" value="Submit">
+        </form>
+    </section>
+    
+    <footer>
+        <p>© 2025 Your Website. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
